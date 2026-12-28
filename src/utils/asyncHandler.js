@@ -1,5 +1,5 @@
 const asyncHandler=(requestHandler)=>{
-    (req,res,next)=>{
+   return (req,res,next)=>{
         Promise.resolve(requestHandler(req,res,next)).
         catch((err)=>next(err))
     }
@@ -8,6 +8,8 @@ const asyncHandler=(requestHandler)=>{
 export {asyncHandler}
 
 
+
+//asyncHandler is a reusable wrapper that catches asynchronous errors and forwards them to Express's centralized error-handling middleware.
 
 
 //const asyncHandler=()=>{}

@@ -15,3 +15,6 @@ const connectDB=async()=>{
 
 
 export default connectDB
+
+
+//best practice for connecting DB is using async await with try-catch

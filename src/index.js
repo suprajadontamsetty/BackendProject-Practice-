@@ -5,7 +5,7 @@ import dotenv from "dotenv"
 
 dotenv.config({
     path:'./env'
-})
+})                                          //Reads the .env file and loads its contents
 
 
 connectDB()
