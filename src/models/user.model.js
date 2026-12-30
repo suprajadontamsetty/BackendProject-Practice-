@@ -57,7 +57,7 @@ const userSchema=new Schema(
 
 userSchema.pre("save", async function(next){
     if(!this.isModified("password")) return next();  
-    this.password=bcrypt.hash(this.password, 10)
+    this.password=await bcrypt.hash(this.password, 10)
     next()
 })   //pre hook is a middleware function, used just before the data is getting saved. Password encryption
 
@@ -93,7 +93,7 @@ userSchema.methods.generateRefreshToken=function(){
 }
 
 
-export const User=mongoose.model("User", userSchema)
+export const User=mongoose.model("User", userSchema)   //this User can directly contact DB, because designed through mongoose
 
 
 /**
