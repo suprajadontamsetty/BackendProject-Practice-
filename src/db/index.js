@@ -18,3 +18,4 @@ export default connectDB
 
 
 //best practice for connecting DB is using async await with try-catch
+//async method after completion technically returns a PROMISE, so after completion of async connectDB(), it will return a PROMISE.

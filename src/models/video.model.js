@@ -1,7 +1,6 @@
 import mongoose,{Schema} from "mongoose";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
-import jwt from "jsonwebtoken";
-import bcrypt from "bcrypt";
+
 
 
 const videoSchema=new Schema(
@@ -50,3 +49,16 @@ const videoSchema=new Schema(
 videoSchema.plugin(mongooseAggregatePaginate)
 
 export const video=mongoose.model("Video", videoSchema)
+
+
+
+//mongooseAggregatePaginate: Part of Aggregation Pipelines(means simply an array of stages)
+/**
+You can do some of these operations using normal Mongoose queries, but complex data transformations are where aggregation becomes extremely useful.
+Aggregation means processing documents through multiple stages to filter, transform, combine, group, and calculate data.
+Think of it as a data-processing pipeline.
+
+
+PLUGINS: 
+They are reusable pieces of functionality that we can add to our schemas without having to write that functionality by ourself everytime.
+ */
